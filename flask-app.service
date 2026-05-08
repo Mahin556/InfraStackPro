@@ -1,0 +1,24 @@
+[Unit]
+Description=Gunicorn service for Flask App
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+
+WorkingDirectory=/opt/app
+
+EnvironmentFile=/opt/app/app.env
+
+Environment="PATH=/opt/app/venv/bin"
+Environment="PYTHONPATH=/opt/app"
+ExecStart=/opt/app/venv/bin/gunicorn \
+          --workers 3 \
+          --bind 0.0.0.0:5000 \
+          app:app
+
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
